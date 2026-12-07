@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+:root { --gold: #d6b36a; --cream: #f7f1e7; --ink: #191714; --muted: #b9b0a2; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cream); color: var(--ink); font-family: "DM Sans", Arial, sans-serif; }
+.hero {
+  min-height: 590px; color: white; position: relative;
+  background: linear-gradient(90deg, rgba(15,13,11,.88), rgba(15,13,11,.42)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 26px 8%; border-bottom: 1px solid #ffffff30; }
+.brand { color: var(--gold); text-decoration: none; font-weight: 700; letter-spacing: 2px; }
+.brand span { color: white; }
+.navbar div { display: flex; gap: 28px; }
+.navbar div a { color: white; text-decoration: none; font-size: 14px; }
+.hero-content { width: min(650px, 84%); margin: 105px 0 0 11%; }
+.eyebrow { color: #a17a35; font-size: 11px; letter-spacing: 3px; font-weight: 700; }
+.hero .eyebrow { color: var(--gold); }
+h1, h2 { font-family: "Playfair Display", Georgia, serif; }
+.hero h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1.08; margin: 18px 0; }
+.hero h1 em { color: var(--gold); }
+.hero-content > p:not(.eyebrow) { color: #e0d9cf; margin-bottom: 30px; }
+.gold-button { display: inline-block; background: var(--gold); color: #201a10; border: 0; padding: 14px 24px; border-radius: 3px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.gold-button:hover { background: #e8ca8b; }
+.about { text-align: center; padding: 70px 20px 65px; max-width: 700px; margin: auto; }
+.about h2, .section-heading h2, .confirmation h2 { font-size: 38px; margin: 8px 0 12px; }
+.about > p:last-child, .section-heading > p:last-child { color: #70695f; line-height: 1.7; }
+.booking-section { background: #eee6d9; padding: 65px 20px 80px; }
+.section-heading { text-align: center; margin-bottom: 28px; }
+.booking-card, .confirmation { width: min(780px, 100%); margin: auto; background: white; padding: 34px; border-radius: 8px; box-shadow: 0 15px 45px #33271912; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.booking-card label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 17px; }
+.booking-card input:not([type="radio"]):not([type="checkbox"]), .booking-card select, .booking-card textarea {
+  width: 100%; display: block; margin-top: 8px; border: 1px solid #ded6ca; background: #fdfcf9; border-radius: 4px; padding: 12px; font: inherit; font-size: 14px;
+}
+.booking-card input:focus, .booking-card select:focus, .booking-card textarea:focus { outline: 2px solid #d6b36a80; border-color: #b58d43; }
+.preference { margin: 2px 0 16px; }
+.preference p { font-size: 13px; font-weight: 700; }
+.radio-label { display: inline-flex !important; align-items: center; gap: 7px; margin-right: 22px; font-weight: 500 !important; }
+.terms { display: flex !important; gap: 9px; align-items: center; font-weight: 500 !important; }
+.submit-button { width: 100%; margin-top: 4px; font: inherit; }
+.form-note { color: #827a70; font-size: 11px; text-align: center; margin-bottom: 0; }
+.confirmation { margin-top: 28px; border-top: 4px solid var(--gold); }
+.booking-id { color: #86652c; font-weight: 700; }
+#receiptDetails { line-height: 1.9; margin: 18px 0; }
+.outline-button { background: white; border: 1px solid #a17a35; color: #5b4219; padding: 13px 18px; margin-left: 8px; cursor: pointer; border-radius: 3px; }
+footer { background: #171512; color: white; text-align: center; padding: 28px; }
+footer span { color: var(--gold); letter-spacing: 3px; font-weight: 700; }
+footer p { color: var(--muted); font-size: 13px; margin-bottom: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 620px) {
+  .navbar { padding: 20px 5%; }
+  .navbar div { gap: 12px; }
+  .navbar div a { font-size: 12px; }
+  .hero-content { margin: 100px auto 0; }
+  .form-grid { grid-template-columns: 1fr; gap: 0; }
+  .booking-card, .confirmation { padding: 22px; }
+  .about h2, .section-heading h2, .confirmation h2 { font-size: 30px; }
+}
+@media print {
+  body * { visibility: hidden; }
+  #confirmation, #confirmation * { visibility: visible; }
+  #confirmation { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+  #printReceipt, #newBooking { display: none; }
+}

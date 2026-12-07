@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Restaurant | Premium Table Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="hero" id="home">
+    <nav class="navbar">
+      <a class="brand" href="#home">ROYAL <span>RESTAURANT</span></a>
+      <div><a href="#about">Our Story</a><a href="#booking">Reservations</a></div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">A SPECIAL PLACE FOR SPECIAL MOMENTS</p>
+      <h1>Make Every Meal<br><em>Memorable.</em></h1>
+      <p>Fine flavours, warm hospitality and moments worth sharing.</p>
+      <a class="gold-button" href="#booking">Reserve Your Table</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="about" id="about">
+      <p class="eyebrow">WELCOME TO ROYAL</p>
+      <h2>An experience beyond dining</h2>
+      <p>Gather with the people you love and enjoy a relaxed dining experience in a welcoming setting.</p>
+    </section>
+
+    <section class="booking-section" id="booking">
+      <div class="section-heading">
+        <p class="eyebrow">YOUR TABLE AWAITS</p>
+        <h2>Book a Table</h2>
+        <p>Complete the details below to create your reservation request.</p>
+      </div>
+
+      <form id="bookingForm" class="booking-card">
+        <div class="form-grid">
+          <label>Full Name<input id="customerName" name="name" type="text" placeholder="Your name" required></label>
+          <label>Email Address<input id="customerEmail" name="email" type="email" placeholder="you@example.com" required></label>
+          <label>Phone Number<input id="customerPhone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required></label>
+          <label>Booking Date<input id="bookingDate" name="date" type="date" required></label>
+          <label>Preferred Time
+            <select id="bookingTime" name="time" required>
+              <option value="">Select a time</option>
+              <option>12:00 PM</option><option>01:00 PM</option><option>02:00 PM</option>
+              <option>07:00 PM</option><option>08:00 PM</option><option>09:00 PM</option>
+            </select>
+          </label>
+          <label>Number of Guests
+            <select id="guestCount" name="guests" required>
+              <option value="">Select guests</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="preference">
+          <p>Food Preference</p>
+          <label class="radio-label"><input type="radio" name="food" value="Vegetarian" required> Vegetarian</label>
+          <label class="radio-label"><input type="radio" name="food" value="Non-Vegetarian"> Non-Vegetarian</label>
+        </div>
+
+        <label>Special Requests<textarea id="specialRequests" name="requests" rows="3" placeholder="Birthday, celebration or seating requests..."></textarea></label>
+        <label class="terms"><input type="checkbox" required> I confirm that the information provided is correct.</label>
+        <button class="gold-button submit-button" type="submit">Create Reservation</button>
+        <p class="form-note">This is a demonstration project. Submitting creates an on-screen sample receipt only.</p>
+      </form>
+
+      <section id="confirmation" class="confirmation" aria-live="polite" hidden>
+        <p class="eyebrow">REQUEST CREATED</p>
+        <h2>Your booking summary</h2>
+        <p id="bookingId" class="booking-id"></p>
+        <div id="receiptDetails"></div>
+        <button id="printReceipt" class="gold-button" type="button">Print Receipt</button>
+        <button id="newBooking" class="outline-button" type="button">Make Another Booking</button>
+      </section>
+    </section>
+  </main>
+
+  <footer><span>ROYAL RESTAURANT</span><p>Good food. Great moments.</p></footer>
+</body>
+</html>
